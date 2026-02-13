@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
        Schema::create('modules', function (Blueprint $table) {
-        $table->id();
+       $table->uuid('id')->primary();
         $table->string('module_label')->unique();
         $table->string('module_display_name');
         $table->string('parent_module')->nullable();

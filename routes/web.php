@@ -2,18 +2,64 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrganizationController;
-
+use App\Http\Controllers\InstitutionController;
+use App\Http\Controllers\ModuleController;
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Organization
+|--------------------------------------------------------------------------
+*/
+
+// Deleted list
+Route::get('/organization/deleted', [OrganizationController::class, 'deleted'])
+    ->name('organization.deleted');
+
+// Restore
+Route::get('/organization/restore/{id}', [OrganizationController::class, 'restore'])
+    ->name('organization.restore');
+
+// Force delete
+Route::delete('/organization/force-delete/{id}', [OrganizationController::class, 'forceDelete'])
+    ->name('organization.forceDelete');
+
+// Resource route (ONLY ONCE)
 Route::resource('organization', OrganizationController::class);
 
-use App\Http\Controllers\InstitutionController;
 
+/*
+|--------------------------------------------------------------------------
+| Institutions
+|--------------------------------------------------------------------------
+*/
+
+// Deleted list
+Route::get('/institutions/deleted', [InstitutionController::class, 'deleted'])
+    ->name('institutions.deleted');
+
+// Restore
+Route::get('/institutions/restore/{id}', [InstitutionController::class, 'restore'])
+    ->name('institutions.restore');
+
+// Force delete
+Route::delete('/institutions/force-delete/{id}', [InstitutionController::class, 'forceDelete'])
+    ->name('institutions.forceDelete');
+
+// Toggle status
+Route::get('/institutions/toggle-status/{id}', [InstitutionController::class, 'toggleStatus'])
+    ->name('institutions.toggleStatus');
+
+// Resource route
 Route::resource('institutions', InstitutionController::class);
 
-use App\Http\Controllers\ModuleController;
 
+/*
+|--------------------------------------------------------------------------
+| Modules
+|--------------------------------------------------------------------------
+*/
 Route::resource('modules', ModuleController::class);
-
